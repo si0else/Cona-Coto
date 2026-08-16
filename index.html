@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConaxCoto</title>
+    <meta
+      name="description"
+      content="Blog de pareja de Cona y Coto con momentos, música, videojuegos, sueños y recuerdos compartidos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-bow"></div>
+          <span class="brand-name">Cona&Coto</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#historia">Historia</a>
+          <a href="#blog">Blog</a>
+          <a href="#actividades">Actividades</a>
+        </nav>
+
+        <button id="openLoginBtn" class="nav-button" type="button">Editar contenido</button>
+      </header>
+
+      <main id="inicio">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Nuestra aventura</p>
+            <h1 id="heroTitle">Cona y Coto</h1>
+            <p id="heroLead" class="lead">
+              Un rincón para guardar los momentos más bonitos: escuchar música,
+              jugar videojuegos, dormir abrazados, hablar sin prisa, merendar,
+              leer y seguir creando recuerdos juntos.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#blog" class="primary-btn">Leer historias</a>
+            </div>
+
+            <ul class="hero-metrics" aria-label="estadísticas">
+              <li><strong>∞</strong><span>risas</span></li>
+              <li><strong>24/7</strong><span>compañía</span></li>
+              <li><strong>2</strong><span>corazón</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="Ilustración de pareja">
+            <div class="card card-main">
+              <img
+                class="custom-hero-image"
+                src="assets/Hello_Kitty.webp"
+                alt="Hello Kitty"
+              />
+              <div class="heart-badge">♥</div>
+            </div>
+            <div class="mini-card mini-one">
+              <span>Música</span>
+              <a href="https://www.youtube.com/watch?v=bx1Bh8ZvH84" target="_blank" rel="noreferrer" class="music-link">
+                <strong>Wonderwall</strong>
+              </a>
+            </div>
+            <div class="mini-card mini-two">
+              <span>Juegos</span>
+              <strong>Tiempo juntos</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="featured" id="blog">
+          <div class="section-heading">
+            <p class="eyebrow">Entradas destacadas</p>
+            <h2>Momentos que compartimos</h2>
+          </div>
+
+          <div id="blogGrid" class="post-grid"></div>
+        </section>
+
+        <section class="languages" id="actividades">
+          <div class="section-heading narrow">
+            <p class="eyebrow">Nuestros gustos</p>
+            <h2>Lo que más nos gusta hacer juntos</h2>
+          </div>
+
+          <div id="activityList" class="language-list" aria-label="Lista de actividades de pareja"></div>
+        </section>
+
+        <section class="gallery-section">
+          <div class="section-heading">
+            <p class="eyebrow">Recuerdos</p>
+            <h2>Fotos del día a día</h2>
+          </div>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <section class="story" id="historia">
+          <div class="story-card">
+            <div class="story-copy">
+              <p class="eyebrow">Nuestra historia</p>
+              <h2 id="storyTitle">“Todo se siente mejor a tu lado.”</h2>
+              <p id="storyText">
+                Desde las conversaciones más simples hasta los momentos más especiales,
+                cada detalle nos ha unido más. Aquí guardamos las risas, los abrazos,
+                las pequeñas rutinas y el amor que crece en cada instante.
+              </p>
+            </div>
+
+            <div class="timeline" aria-label="Linea de tiempo personal">
+              <div class="timeline-item">
+                <span class="dot"></span>
+                <div>
+                  <strong>Primeros momentos</strong>
+                  <p>Conversar de cualquier cosa hasta tarde, jugar plato y reirnos</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="dot"></span>
+                <div>
+                  <strong>Pequeñas rutinas</strong>
+                  <p>Juntarnos a hacer cualquier cosa, desde dormir hasta pasear</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="dot"></span>
+                <div>
+                  <strong>Hoy</strong>
+                  <p>Seguir conociendonos y creando nuevos momentos llenos de amor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Hecho con amor, música y momentos bonitos.</p>
+        <div class="footer-badges">
+          <span>❤</span>
+          <span>✦</span>
+          <span>♫</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="loginModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-panel">
+        <button class="close-modal" id="closeLoginBtn" type="button" aria-label="Cerrar acceso">×</button>
+        <p class="eyebrow">Acceso</p>
+        <h3>Editar contenido</h3>
+        <form id="loginForm">
+          <label>
+            Usuario
+            <input id="usernameInput" type="text" name="username" autocomplete="username" placeholder="Usuario" />
+          </label>
+          <label>
+            Contraseña
+            <input id="passwordInput" type="password" name="password" autocomplete="current-password" placeholder="Contraseña" />
+          </label>
+          <p id="loginError" class="form-error" aria-live="polite"></p>
+          <button type="submit" class="primary-btn full-width">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <section id="adminPanel" class="admin-panel hidden" aria-live="polite">
+      <div class="admin-header">
+        <h3>Panel de edición</h3>
+        <button id="logoutBtn" class="secondary-btn small-btn" type="button">Cerrar sesión</button>
+      </div>
+
+      <form id="adminForm" class="admin-form">
+        <div class="admin-grid">
+          <label>
+            Título principal
+            <input type="text" name="heroTitle" />
+          </label>
+          <label>
+            Texto principal
+            <textarea name="heroLead" rows="3"></textarea>
+          </label>
+        </div>
+
+        <div class="admin-grid">
+          <label>
+            Título de la historia
+            <input type="text" name="storyTitle" />
+          </label>
+          <label>
+            Texto de la historia
+            <textarea name="storyText" rows="4"></textarea>
+          </label>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-inline">
+            <h4>Actividades favoritas</h4>
+            <button type="button" id="addActivityBtn" class="secondary-btn small-btn">Agregar</button>
+          </div>
+          <div id="activityEditor" class="editor-stack"></div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-inline">
+            <h4>Entradas del blog</h4>
+            <button type="button" id="addBlogBtn" class="secondary-btn small-btn">Agregar entrada</button>
+          </div>
+          <div id="blogEditor" class="editor-stack"></div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-inline">
+            <h4>Imágenes</h4>
+          </div>
+          <input id="galleryInput" type="file" accept="image/*" multiple />
+          <div id="galleryEditor" class="editor-stack"></div>
+        </div>
+
+        <button type="submit" class="primary-btn full-width">Guardar cambios</button>
+      </form>
+    </section>
+  </body>
+</html>
