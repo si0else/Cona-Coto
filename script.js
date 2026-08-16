@@ -1,6 +1,7 @@
 const AUTH_USER = 'ConayCoto';
 const AUTH_PASSWORD = 'HolaUnGusto';
 const STORAGE_KEY = 'conaCotoBlogState';
+const SHARED_DATA_URL = './data/site-data.json';
 
 const defaultState = {
   heroTitle: 'Cona y Coto',
@@ -11,14 +12,20 @@ const defaultState = {
     'Desde las conversaciones más simples hasta los momentos más especiales, cada detalle nos ha unido más. Aquí guardamos las risas, los abrazos, las pequeñas rutinas y el amor que crece en cada instante.',
   activities: ['Escuchar música', 'Jugar videojuegos', 'Dormir', 'Hablar', 'Merendar', 'Leer'],
   blog: [],
-  gallery: [
-    'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
-    'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80',
-    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80'
-  ]
+  gallery: []
 };
 
-const state = loadState();
+let state = loadState();
+
+function normalizeState(raw = {}) {
+  return {
+    ...defaultState,
+    ...raw,
+    activities: Array.isArray(raw.activities) && raw.activities.length ? raw.activities : [...defaultState.activities],
+    blog: Array.isArray(raw.blog) ? raw.blog : [...defaultState.blog],
+    gallery: Array.isArray(raw.gallery) ? raw.gallery : [...defaultState.gallery]
+  };
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -33,24 +40,35 @@ function loadState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) {
-      return { ...defaultState };
+      return normalizeState(defaultState);
     }
 
-    const parsed = JSON.parse(saved);
-    return {
-      ...defaultState,
-      ...parsed,
-      activities: Array.isArray(parsed.activities) && parsed.activities.length ? parsed.activities : [...defaultState.activities],
-      blog: Array.isArray(parsed.blog) && parsed.blog.length ? parsed.blog : [...defaultState.blog],
-      gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [...defaultState.gallery]
-    };
+    return normalizeState(JSON.parse(saved));
   } catch (error) {
-    return { ...defaultState };
+    return normalizeState(defaultState);
   }
 }
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+async function hydrateSharedState() {
+  try {
+    const response = await fetch(SHARED_DATA_URL, { cache: 'no-store' });
+    if (!response.ok) return;
+
+    const remoteData = await response.json();
+    state = normalizeState({ ...state, ...remoteData });
+    saveState();
+    renderPage();
+
+    if (document.getElementById('adminPanel') && !document.getElementById('adminPanel').classList.contains('hidden')) {
+      populateAdminForm();
+    }
+  } catch (error) {
+    console.warn('No se pudo cargar el contenido compartido:', error);
+  }
 }
 
 function renderPage() {
@@ -373,6 +391,8 @@ function init() {
   if (adminPanel) {
     adminPanel.classList.add('hidden');
   }
+
+  hydrateSharedState();
 }
 
 init();

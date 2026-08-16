@@ -1,0 +1,20 @@
+{
+  "heroTitle": "Cona y Coto",
+  "heroLead": "Un rincón para guardar los momentos más bonitos: escuchar música, jugar videojuegos, dormir abrazados, hablar sin prisa, merendar, leer y seguir creando recuerdos juntos.",
+  "storyTitle": "“Todo se siente mejor a tu lado.”",
+  "storyText": "Desde las conversaciones más simples hasta los momentos más especiales, cada detalle nos ha unido más. Aquí guardamos las risas, los abrazos, las pequeñas rutinas y el amor que crece en cada instante.",
+  "activities": [
+    "Escuchar música",
+    "Jugar videojuegos",
+    "Dormir",
+    "Hablar",
+    "Merendar",
+    "Leer"
+  ],
+  "blog": [],
+  "gallery": [
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+  ]
+}
